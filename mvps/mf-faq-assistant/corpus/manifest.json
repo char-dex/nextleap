@@ -1,0 +1,9 @@
+{
+ "built_at": "2026-08-03",
+ "ingest_version": 1,
+ "n_docs": 24,
+ "n_chunks": 267,
+ "embedding_model_id": "BAAI/bge-m3",
+ "embedding_dim": 1024,
+ "vectors_sha256": "c99cd2e32e5ee8ee2ee34332c9db2d6b6c582b3b633385ab27359318e63dcd8c"
+}

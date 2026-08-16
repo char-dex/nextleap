@@ -1,0 +1,334 @@
+# Curated source list for the MF FAQ Assistant corpus.
+#
+# Public, official pages only: HDFC Mutual Fund (the AMC), AMFI, SEBI, and Groww's own
+# help centre. No blogs, no aggregators, nothing behind a login. groww.in/blog is
+# deliberately absent -- first-party, but a blog, and the brief bars blogs as sources.
+#
+# 24 documents. Every URL below was fetched and its text checked for the fact types it
+# declares (stage-1 survey), so `fact_types` is measured rather than assumed.
+#
+# fetch_method:
+#   direct   plain HTTP. Works for files.hdfcfund.com PDFs, amfiindia.com, sebi.gov.in.
+#   browser  Playwright driving the INSTALLED Chrome, headless. Required for
+#            www.hdfcfund.com (403s Playwright's bundled headless-shell but not real
+#            Chrome) and for groww.in/help (JS-rendered).
+#   local    hand-saved file (local_path), still cited by its public URL. Fallback only.
+#
+# Scheme ids use the CURRENT scheme names. Two were renamed:
+#   hdfc_large_cap  <- "HDFC Top 100 Fund"            (renamed eff. 1 Jan 2025)
+#   hdfc_mid_cap    <- "HDFC Mid-Cap Opportunities"   (renamed eff. 27 Jun 2025)
+# Old names live in the alias table, not here.
+#
+# Two survey findings that shape the tagging below:
+#
+#  1. Every www.hdfcfund.com page carries a performance ticker banner ("HDFC Flexi Cap
+#     Fund 5Y : 18.44%"). Those are return figures, which this app must never state.
+#     Ingest strips the ticker before chunking -- see `strip_selectors`.
+#  2. The scheme pages explain what a TER *is* but never print the scheme's own number.
+#     The KIM does: "Actual expenses ... for the previous financial year ended March 31,
+#     2025 (Audited): Regular Plan: 1.44% p.a. Direct Plan: 0.78% p.a." So the KIM is the
+#     expense_ratio source, that audited figure only -- never the Regulation 52(6) slab
+#     table on the same page, which is a ceiling and not this scheme's ratio.
+
+version: 1
+
+# Text matching any of these is dropped before chunking. Site furniture and, more
+# importantly, the performance ticker: no chunk may carry a return figure.
+strip_patterns:
+  - '(?i)\b\d{1,2}Y\s*:\s*\d+(\.\d+)?%'          # "5Y : 18.44%" ticker entries
+  # The scheme pages also print a "Returns since inception 16.00%" tile. Same
+  # problem as the ticker: a real return figure that would be quotable corpus text
+  # and would pass the numeric grounding guard, because it really is in the chunk.
+  - '(?is)Returns\s*\n?\s*since inception.{0,40}?\d+(\.\d+)?\s?%'
+  - '(?i)\bsince inception\s*[:\-]?\s*\d+(\.\d+)?\s?%'
+  - '(?i)^skip to content$'
+  - '(?i)\bNFO Alert!'
+
+schemes:
+  hdfc_flexi_cap:
+    display_name: HDFC Flexi Cap Fund
+    category: Flexi Cap
+    aliases: [flexi cap, flexicap, hdfc flexi, hdfc flexicap, hdfc equity fund]
+  hdfc_large_cap:
+    display_name: HDFC Large Cap Fund
+    category: Large Cap
+    aliases: [large cap, largecap, hdfc top 100, top 100, top100, hdfc top hundred]
+  hdfc_elss:
+    display_name: HDFC ELSS Tax Saver
+    category: ELSS
+    aliases: [elss, tax saver, taxsaver, hdfc tax saver, 80c fund, elss tax saver]
+  hdfc_mid_cap:
+    display_name: HDFC Mid Cap Fund
+    category: Mid Cap
+    aliases: [mid cap, midcap, hdfc mid-cap opportunities, mid cap opportunities, mid-cap opps]
+
+documents:
+  # ---------------------------------------------------------- HDFC MF scheme pages (8)
+  # Verified to carry: exit load WITH its value ("an Exit Load of 1.00% is payable if
+  # Units are redeemed / switched-out within 1 year"), riskometer level, minimum SIP,
+  # and the benchmark name in prose. NOT expense_ratio -- the page defines the term but
+  # never prints this scheme's number.
+
+  - doc_id: hdfc-flexi-cap-direct
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct
+    title: HDFC Flexi Cap Fund — Direct Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_flexi_cap]
+    plan: direct
+    fact_types: [exit_load, min_investment, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-flexi-cap-regular
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/regular
+    title: HDFC Flexi Cap Fund — Regular Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_flexi_cap]
+    plan: regular
+    fact_types: [exit_load, min_investment, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-large-cap-direct
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct
+    title: HDFC Large Cap Fund — Direct Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_large_cap]
+    plan: direct
+    fact_types: [exit_load, min_investment, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-large-cap-regular
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/regular
+    title: HDFC Large Cap Fund — Regular Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_large_cap]
+    plan: regular
+    fact_types: [exit_load, min_investment, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-elss-direct
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver/direct
+    title: HDFC ELSS Tax Saver — Direct Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_elss]
+    plan: direct
+    fact_types: [exit_load, min_investment, lock_in, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-elss-regular
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver/regular
+    title: HDFC ELSS Tax Saver — Regular Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_elss]
+    plan: regular
+    fact_types: [exit_load, min_investment, lock_in, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-mid-cap-direct
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct
+    title: HDFC Mid Cap Fund — Direct Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_mid_cap]
+    plan: direct
+    fact_types: [exit_load, min_investment, riskometer, benchmark, scheme_identity]
+
+  - doc_id: hdfc-mid-cap-regular
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/regular
+    title: HDFC Mid Cap Fund — Regular Plan
+    publisher: hdfc_mf
+    doc_type: scheme_page
+    fetch_method: browser
+    schemes: [hdfc_mid_cap]
+    plan: regular
+    fact_types: [exit_load, min_investment, riskometer, benchmark, scheme_identity]
+
+  # ------------------------------------------------------------------ HDFC MF KIM (4)
+  # The expense_ratio source of record: the audited actual expenses for the previous
+  # financial year, stated per plan. Ingest tags only that passage as expense_ratio;
+  # the Regulation 52(6) slab table is a ceiling and is excluded from the fact type.
+
+  - doc_id: hdfc-flexi-cap-kim
+    url: https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Flexi%20Cap%20Fund%20dated%20November%2021%2C%202025_1.pdf
+    title: Key Information Memorandum — HDFC Flexi Cap Fund (21 Nov 2025)
+    publisher: hdfc_mf
+    doc_type: kim
+    fetch_method: direct
+    schemes: [hdfc_flexi_cap]
+    fact_types: [expense_ratio, min_investment, benchmark, riskometer, scheme_identity]
+
+  - doc_id: hdfc-large-cap-kim
+    url: https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Large%20Cap%20Fund%20dated%20November%2021%2C%202025_0.pdf
+    title: Key Information Memorandum — HDFC Large Cap Fund (21 Nov 2025)
+    publisher: hdfc_mf
+    doc_type: kim
+    fetch_method: direct
+    schemes: [hdfc_large_cap]
+    fact_types: [expense_ratio, min_investment, benchmark, riskometer, scheme_identity]
+
+  - doc_id: hdfc-elss-kim
+    url: https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20ELSS%20Tax%20Saver%20dated%20November%2021%2C%202025_0.pdf
+    title: Key Information Memorandum — HDFC ELSS Tax Saver (21 Nov 2025)
+    publisher: hdfc_mf
+    doc_type: kim
+    fetch_method: direct
+    schemes: [hdfc_elss]
+    fact_types: [expense_ratio, min_investment, lock_in, benchmark, riskometer, scheme_identity]
+
+  - doc_id: hdfc-mid-cap-kim
+    url: https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Mid%20Cap%20Fund%20dated%20November%2021%2C%202025_1.pdf
+    title: Key Information Memorandum — HDFC Mid Cap Fund (21 Nov 2025)
+    publisher: hdfc_mf
+    doc_type: kim
+    fetch_method: direct
+    schemes: [hdfc_mid_cap]
+    fact_types: [expense_ratio, min_investment, benchmark, riskometer, scheme_identity]
+
+  # ------------------------------------------------------- HDFC MF other documents (3)
+
+  - doc_id: hdfc-elss-sid
+    url: https://files.hdfcfund.com/s3fs-public/SID/2025-11/SID%20-%20HDFC%20ELSS%20Tax%20Saver%20dated%20November%2021%2C%202025.pdf
+    title: Scheme Information Document — HDFC ELSS Tax Saver (21 Nov 2025)
+    publisher: hdfc_mf
+    doc_type: sid
+    fetch_method: direct
+    schemes: [hdfc_elss]
+    fact_types: [lock_in, exit_load, min_investment, scheme_identity]
+    note: >
+      The lock-in source. ELSS is the only scheme here with a statutory lock-in, and the
+      SID is where the per-instalment wording lives.
+
+  - doc_id: hdfc-monthly-factsheet
+    url: https://files.hdfcfund.com/s3fs-public/2026-07/HDFC%20MF%20Factsheet%20-%20June%202026_1.pdf
+    title: HDFC MF Factsheet — June 2026
+    publisher: hdfc_mf
+    doc_type: factsheet
+    fetch_method: direct
+    link_only: true
+    schemes: []
+    fact_types: []
+    note: >
+      Link-only, and the link handed back when a performance question is refused.
+      Ingested for retrieval it was 427 of 698 chunks -- two thirds of the corpus,
+      covering every HDFC scheme rather than the four in scope, and scheme-agnostic
+      by construction because a chunk about HDFC Banking & PSU Debt Fund names no
+      scheme this app knows. Those chunks pass the scheme filter for every question.
+      The same facts live in the four KIMs, per scheme, cleanly.
+
+  - doc_id: hdfc-ter-notices
+    url: https://www.hdfcfund.com/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/notices
+    title: Total Expense Ratio Notices — HDFC Mutual Fund
+    publisher: hdfc_mf
+    doc_type: ter_disclosure
+    fetch_method: browser
+    schemes: []
+    fact_types: [expense_ratio]
+    note: >
+      Where TER *changes* are announced. Cited for "where do I see the current TER",
+      not for a number -- the page lists notices, and the values live inside per-notice
+      PDFs that change too often to snapshot honestly.
+
+  # ------------------------------------------------------------------------- AMFI (3)
+
+  - doc_id: amfi-ter-page
+    url: https://www.amfiindia.com/ter-of-mf-schemes
+    title: Total Expense Ratio (TER) of Mutual Fund Schemes — AMFI
+    publisher: amfi
+    doc_type: ter_disclosure
+    fetch_method: direct
+    schemes: []
+    fact_types: [expense_ratio]
+    note: A JS filter form, so it is cited only as where current TER is published.
+
+  - doc_id: amfi-expense-ratio-explainer
+    url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=expenseRatio
+    title: Expense Ratio — AMFI Knowledge Center
+    publisher: amfi
+    doc_type: faq
+    fetch_method: direct
+    schemes: []
+    fact_types: [expense_ratio]
+
+  - doc_id: amfi-investor-hub
+    url: https://www.amfiindia.com/investor
+    title: Investor — AMFI
+    publisher: amfi
+    doc_type: faq
+    fetch_method: direct
+    link_only: true
+    schemes: []
+    fact_types: []
+    note: The educational link attached to every advice refusal.
+
+  # ------------------------------------------------------------------------- SEBI (3)
+
+  - doc_id: sebi-riskometer-circular-2020
+    url: https://www.sebi.gov.in/legal/circulars/oct-2020/circular-on-product-labeling-in-mutual-fund-schemes-risk-o-meter_47796.html
+    title: Circular on Product Labeling in Mutual Fund schemes — Risk-o-meter (SEBI, Oct 2020)
+    publisher: sebi
+    doc_type: regulation
+    fetch_method: browser   # direct fetch returns a 306-char shell; the body renders client-side
+    schemes: []
+    fact_types: [riskometer]
+
+  - doc_id: sebi-investor-riskometer
+    url: https://investor.sebi.gov.in/riskometer.html
+    title: Understanding the Riskometer — SEBI Investor Education
+    publisher: sebi
+    doc_type: faq
+    fetch_method: direct
+    schemes: []
+    fact_types: [riskometer]
+
+  - doc_id: sebi-mf-faqs
+    url: https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf
+    title: FAQs for Mutual Fund Investors (SEBI)
+    publisher: sebi
+    doc_type: faq
+    fetch_method: direct
+    schemes: []
+    fact_types: [exit_load, expense_ratio, riskometer, benchmark]
+    note: Surveyed; contains no lock-in wording, so lock_in is not declared here.
+
+  # ------------------------------------------------------------------------ Groww (3)
+  # Platform how-tos ONLY (01 Q-4). A groww chunk may not be cited for a scheme fact --
+  # enforced as a pre-filter and again by G-8.
+
+  # The Groww article on downloading a mutual-fund capital-gain report was in this
+  # list until the stage-7 build: it now returns "500 Some Error Occured" from
+  # Groww's own server, so it is dead upstream rather than mis-fetched. Replaced by
+  # the AMC's own statement service page, which is in scope and works. Statement
+  # coverage is therefore AMC + the two Groww articles that still resolve; the README
+  # says so under known limits rather than pretending the gap is not there.
+  - doc_id: hdfc-consolidated-account-statement
+    url: https://www.hdfcfund.com/services/consolidated-account-statement
+    title: Consolidated Account Statement — HDFC Mutual Fund
+    publisher: hdfc_mf
+    doc_type: help_article
+    fetch_method: browser
+    schemes: []
+    fact_types: [statement_howto]
+
+  - doc_id: groww-80c-proof
+    url: https://groww.in/help/my-account/ma-others/where-can-i-get-the-tax-proof-for-section-80c
+    title: Where can I get the tax proof for section 80C? — Groww Help
+    publisher: groww
+    doc_type: help_article
+    fetch_method: browser
+    schemes: []
+    fact_types: [tax_doc_howto]
+
+  - doc_id: groww-pl-statement
+    url: https://groww.in/help/my-account/ma-others/where-can-i-get-the-profit-loss-statement-for-tax
+    title: Where can I get the Profit/Loss statement for tax? — Groww Help
+    publisher: groww
+    doc_type: help_article
+    fetch_method: browser
+    schemes: []
+    fact_types: [statement_howto, tax_doc_howto]

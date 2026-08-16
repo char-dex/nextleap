@@ -1,0 +1,25 @@
+doc_id,title,publisher,doc_type,url,fetched_at,http_status,sha256
+hdfc-flexi-cap-direct,HDFC Flexi Cap Fund — Direct Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct,2026-08-03,200,27e8cb2dca24ae1a
+hdfc-flexi-cap-regular,HDFC Flexi Cap Fund — Regular Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/regular,2026-08-03,200,5e323e6b83187082
+hdfc-large-cap-direct,HDFC Large Cap Fund — Direct Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct,2026-08-03,200,701214cf5a733a21
+hdfc-large-cap-regular,HDFC Large Cap Fund — Regular Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/regular,2026-08-03,200,2e2d8245f59db809
+hdfc-elss-direct,HDFC ELSS Tax Saver — Direct Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver/direct,2026-08-03,200,270c133037ea24e6
+hdfc-elss-regular,HDFC ELSS Tax Saver — Regular Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver/regular,2026-08-03,200,e346dc7237653842
+hdfc-mid-cap-direct,HDFC Mid Cap Fund — Direct Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct,2026-08-03,200,ea02d768d6130800
+hdfc-mid-cap-regular,HDFC Mid Cap Fund — Regular Plan,hdfc_mf,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/regular,2026-08-03,200,ee596ef4bb17f073
+hdfc-flexi-cap-kim,Key Information Memorandum — HDFC Flexi Cap Fund (21 Nov 2025),hdfc_mf,kim,https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Flexi%20Cap%20Fund%20dated%20November%2021%2C%202025_1.pdf,2026-08-03,200,585be0db7e0d6716
+hdfc-large-cap-kim,Key Information Memorandum — HDFC Large Cap Fund (21 Nov 2025),hdfc_mf,kim,https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Large%20Cap%20Fund%20dated%20November%2021%2C%202025_0.pdf,2026-08-03,200,7a857e2f67f30a55
+hdfc-elss-kim,Key Information Memorandum — HDFC ELSS Tax Saver (21 Nov 2025),hdfc_mf,kim,https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20ELSS%20Tax%20Saver%20dated%20November%2021%2C%202025_0.pdf,2026-08-03,200,a8ce6f3b0cde4e66
+hdfc-mid-cap-kim,Key Information Memorandum — HDFC Mid Cap Fund (21 Nov 2025),hdfc_mf,kim,https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Mid%20Cap%20Fund%20dated%20November%2021%2C%202025_1.pdf,2026-08-03,200,fd6d26e7e06ee112
+hdfc-elss-sid,Scheme Information Document — HDFC ELSS Tax Saver (21 Nov 2025),hdfc_mf,sid,https://files.hdfcfund.com/s3fs-public/SID/2025-11/SID%20-%20HDFC%20ELSS%20Tax%20Saver%20dated%20November%2021%2C%202025.pdf,2026-08-03,200,e5a269819fb69cbe
+hdfc-monthly-factsheet,HDFC MF Factsheet — June 2026,hdfc_mf,factsheet,https://files.hdfcfund.com/s3fs-public/2026-07/HDFC%20MF%20Factsheet%20-%20June%202026_1.pdf,2026-08-03,200,9977c56629f68019
+hdfc-ter-notices,Total Expense Ratio Notices — HDFC Mutual Fund,hdfc_mf,ter_disclosure,https://www.hdfcfund.com/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/notices,2026-08-03,200,f6c17e76fcc4da25
+amfi-ter-page,Total Expense Ratio (TER) of Mutual Fund Schemes — AMFI,amfi,ter_disclosure,https://www.amfiindia.com/ter-of-mf-schemes,2026-08-03,200,38a03177b876b2c7
+amfi-expense-ratio-explainer,Expense Ratio — AMFI Knowledge Center,amfi,faq,https://www.amfiindia.com/investor/knowledge-center-info?zoneName=expenseRatio,2026-08-03,200,43de3c0fb84fd927
+amfi-investor-hub,Investor — AMFI,amfi,faq,https://www.amfiindia.com/investor,2026-08-03,200,6bf8b03a6f0c93b6
+sebi-riskometer-circular-2020,"Circular on Product Labeling in Mutual Fund schemes — Risk-o-meter (SEBI, Oct 2020)",sebi,regulation,https://www.sebi.gov.in/legal/circulars/oct-2020/circular-on-product-labeling-in-mutual-fund-schemes-risk-o-meter_47796.html,2026-08-03,200,4e026fb234aa32b8
+sebi-investor-riskometer,Understanding the Riskometer — SEBI Investor Education,sebi,faq,https://investor.sebi.gov.in/riskometer.html,2026-08-03,200,019e713627d0c3e1
+sebi-mf-faqs,FAQs for Mutual Fund Investors (SEBI),sebi,faq,https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf,2026-08-03,200,19c8112711530dd7
+hdfc-consolidated-account-statement,Consolidated Account Statement — HDFC Mutual Fund,hdfc_mf,help_article,https://www.hdfcfund.com/services/consolidated-account-statement,2026-08-03,200,07128d963d2c170d
+groww-80c-proof,Where can I get the tax proof for section 80C? — Groww Help,groww,help_article,https://groww.in/help/my-account/ma-others/where-can-i-get-the-tax-proof-for-section-80c,2026-08-03,200,1b401a08e2e1ab39
+groww-pl-statement,Where can I get the Profit/Loss statement for tax? — Groww Help,groww,help_article,https://groww.in/help/my-account/ma-others/where-can-i-get-the-profit-loss-statement-for-tax,2026-08-03,200,40eecd2871ebf729

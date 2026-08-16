@@ -1,0 +1,50 @@
+# Runtime dependencies -- what goes into the container.
+#
+# Deliberately absent: playwright (ingest-only, see requirements-dev.txt). The app
+# never fetches a web page, so it never needs a browser.
+
+# The full meta package: agent-framework-core plus every provider client, so
+# MODEL_PROVIDER can be switched to any supported value without reinstalling.
+#
+# Both pins are exact, and the second one is the load-bearing part. Left to resolve
+# on its own, pip backtracks through a dozen agent-framework-foundry-hosting betas
+# looking for one whose azure-ai-agentserver-* pins agree -- which cost 20+ minutes
+# of a container build with nothing to show for it. These are the versions the
+# working local environment resolved to, so pinning them makes the image build
+# reproducible instead of exploratory.
+agent-framework==1.13.0
+agent-framework-foundry-hosting==1.0.0b260730
+# Azure AI Foundry authenticates with an Azure credential rather than an API key.
+azure-identity>=1.19
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+streamlit>=1.38
+
+# Guard structure and validator lifecycle. Local validators only -- no Hub validator
+# that carries an ML model (a Presidio/spaCy PII validator would add hundreds of MB
+# for detection that regex does better on strictly-formatted Indian identifiers).
+guardrails-ai>=0.5
+# Pulled in by guardrails-ai. Pinned below 1.78 because from that release litellm
+# ships a Rust extension built with maturin, and versions of rustc older than the
+# one it wants fail the build with "rustc <x> is not supported" -- on a machine with
+# no Rust toolchain at all it cannot be built either. 1.77.x is the last release
+# with a pure-Python wheel, and nothing here uses litellm directly: the provider
+# clients come from agent-framework.
+litellm<1.78
+
+# Retrieval. numpy holds the precomputed chunk vectors.
+numpy>=1.26
+# Local vector store. IndexFlatIP over a few hundred normalised vectors: exact
+# search, and IDSelectorBatch lets the scheme/fact filter run *inside* the search
+# rather than trimming results afterwards, which is what keeps metadata primary.
+faiss-cpu>=1.8
+
+# Corpus snapshot is YAML in, JSON out.
+PyYAML>=6.0
+
+# Embeddings and reranking, EMBEDDING_MODE=local / RERANK_MODE=local.
+# On linux/arm64 the default PyPI torch wheel is already CPU-only -- do NOT add the
+# download.pytorch.org/whl/cpu index here, it serves no aarch64 wheels.
+sentence-transformers>=3.0
+torch>=2.2
