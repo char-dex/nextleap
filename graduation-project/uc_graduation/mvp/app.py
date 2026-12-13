@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import uuid
 from datetime import date
@@ -28,7 +29,7 @@ def secret(name: str, default: str | None = None):
 
 # Provider: "groq" (default when GROQ_API_KEY is set) or "anthropic". All settings come from Streamlit secrets.
 PROVIDER = str(secret("MODEL_PROVIDER", "groq" if secret("GROQ_API_KEY") else "anthropic")).lower()
-MODEL = secret("MODEL_NAME", "llama-3.3-70b-versatile" if PROVIDER == "groq" else "claude-sonnet-5-5")
+MODEL = secret("MODEL_NAME", "qwen/qwen3.8-27b" if PROVIDER == "groq" else "claude-sonnet-5-5")
 TEMPERATURE = float(secret("MODEL_TEMPERATURE", 0.2))
 MAX_TOKENS = int(secret("MAX_TOKENS", 2000))
 TIMEOUT = float(secret("MODEL_TIMEOUT_SECONDS", 60))
@@ -42,7 +43,29 @@ try:
         client = anthropic.Anthropic(api_key=secret("ANTHROPIC_API_KEY"), timeout=TIMEOUT)
 except Exception:  # noqa: BLE001
     client = None
-AI_NAME = {"groq": f"Llama ({MODEL}) on Groq", "anthropic": f"Claude ({MODEL})"}.get(PROVIDER, MODEL)
+AI_NAME = {"groq": f"{MODEL} on Groq", "anthropic": f"Claude ({MODEL})"}.get(PROVIDER, MODEL)
+
+
+def clean(text: str | None) -> str:
+    """Strip reasoning blocks some models (e.g. Qwen) emit before the answer."""
+    t = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
+    if "<think>" in t:  # unclosed block: keep only what follows it, if anything
+        t = t.split("</think>")[-1] if "</think>" in t else ""
+    return t.strip()
+
+
+def err_text(e: Exception) -> str:
+    """Readable error incl. HTTP status and body from the provider SDK."""
+    status = getattr(e, "status_code", None)
+    body = ""
+    resp = getattr(e, "response", None)
+    if resp is not None:
+        try:
+            body = resp.text
+        except Exception:  # noqa: BLE001
+            body = ""
+    return f"{type(e).__name__}" + (f" HTTP {status}" if status else "") + f": {(body or str(e))[:400]}"
+
 
 ss = st.session_state
 if "log" not in ss:
@@ -198,9 +221,9 @@ def ai_answer(question: str, p: pc.Profile) -> str:
                                                temperature=TEMPERATURE, max_tokens=MAX_TOKENS)
             m = r.choices[0].message
             if not m.tool_calls:
-                text = (m.content or "").strip()
+                text = clean(m.content)
                 break
-            msgs.append({"role": "assistant", "content": m.content or "",
+            msgs.append({"role": "assistant", "content": clean(m.content),
                          "tool_calls": [{"id": c.id, "type": "function",
                                          "function": {"name": c.function.name, "arguments": c.function.arguments or "{}"}}
                                         for c in m.tool_calls]})
@@ -222,7 +245,7 @@ def ai_answer(question: str, p: pc.Profile) -> str:
             msgs.append({"role": "user", "content": [
                 {"type": "tool_result", "tool_use_id": b.id, "content": json.dumps(run_tool(b.name, b.input, p), default=str)}
                 for b in r.content if b.type == "tool_use"]})
-        text = "".join(b.text for b in r.content if b.type == "text").strip()
+        text = clean("".join(b.text for b in r.content if b.type == "text"))
     if not text:
         raise RuntimeError("empty answer")
     ss.api_msgs += [{"role": "user", "content": question}, {"role": "assistant", "content": text}]
@@ -232,12 +255,16 @@ def ai_answer(question: str, p: pc.Profile) -> str:
 
 def llm_text(prompt: str) -> str:
     if PROVIDER == "groq":
-        r = client.chat.completions.create(model=MODEL, temperature=TEMPERATURE, max_tokens=MAX_TOKENS,
-                                           response_format={"type": "json_object"},
-                                           messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
-        return r.choices[0].message.content or ""
+        kw = dict(model=MODEL, temperature=TEMPERATURE, max_tokens=MAX_TOKENS,
+                  messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
+        try:
+            r = client.chat.completions.create(response_format={"type": "json_object"}, **kw)
+        except Exception as e:  # noqa: BLE001  JSON mode 400s (json_validate_failed) when output isn't valid JSON
+            log.add("ai_retry", reason=err_text(e))
+            r = client.chat.completions.create(**kw)
+        return clean(r.choices[0].message.content)
     r = client.messages.create(model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM, messages=[{"role": "user", "content": prompt}])
-    return "".join(b.text for b in r.content if b.type == "text")
+    return clean("".join(b.text for b in r.content if b.type == "text"))
 
 
 def ai_summary(p: pc.Profile, plan: dict) -> dict | None:
@@ -253,7 +280,7 @@ def ai_summary(p: pc.Profile, plan: dict) -> dict | None:
         log.add("ai_personalise", ok=True, ms=round((time.perf_counter() - t0) * 1000), provider=PROVIDER)
         return data if isinstance(data, dict) else None
     except Exception as e:  # noqa: BLE001
-        log.add("ai_personalise", ok=False, error=str(e)[:160])
+        log.add("ai_personalise", ok=False, error=err_text(e))
         return None
 
 
@@ -350,7 +377,9 @@ with tab_ask:
                     try:
                         ans = ai_answer(q, p)
                     except Exception as e:  # noqa: BLE001
-                        log.add("ai_answer", ok=False, error=str(e)[:160])
+                        log.add("ai_answer", ok=False, error=err_text(e))
+                        st.caption("AI was unavailable for this answer, so the built-in rule engine answered. "
+                                   f"Details: {err_text(e)[:200]}")
                 if not ans:
                     ans = pc.rule_answer(q, p, log, TODAY)
             st.markdown(ans)
