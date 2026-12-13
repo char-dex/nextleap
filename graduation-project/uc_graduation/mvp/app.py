@@ -346,6 +346,11 @@ with tab_plan:
                             else:
                                 log.add("feedback", service=s.id, value=val, bucket=key)
                             st.rerun()
+        with st.expander("Share this plan (e.g. with a parent or sibling)"):
+            txt = pc.plan_text(ss.profile, plan)
+            st.code(txt, language=None, wrap_lines=True)
+            if st.download_button("Download as text", txt, file_name="home_plan.txt"):
+                log.add("plan_shared", how="download")
         st.caption("Items that are not needed yet are shown on purpose: the planner tells you when not to spend money as well as when to. "
                    "Intervals are general guidance; your appliance manual wins.")
 

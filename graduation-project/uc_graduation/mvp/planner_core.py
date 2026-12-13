@@ -116,42 +116,44 @@ TRIAGE = [
      "Switch off the main MCB for that circuit and do not use the socket. This is a job for a licensed electrician, not DIY."),
     (["trip", "mcb", "fuse"], "Electrician", "Soon", "Maybe",
      "Unplug everything on that circuit, reset the MCB, then plug items back one by one. If it trips with nothing plugged in, call an electrician."),
-    (["not cooling", " ac ", "a.c", "cooling", "air conditioner"], "AC & appliance repair", "This week", "Only if DIY fails",
-     "Rinse the indoor filters, set Cool at 24 degrees, and check nothing blocks the outdoor unit. If it is still weak after an hour, or water drips indoors, book an AC service or repair."),
-    (["leak", "drip", "tap", "faucet", "pipe"], "Plumber", "This week", "Depends",
-     "A dripping tap usually needs a new washer or cartridge. Water under the sink, on a wall or from a pipe joint needs a plumber. Close the isolation valve meanwhile."),
-    (["clog", "block", "drain", "choke", "slow", "overflow"], "Plumber", "When convenient", "Only if DIY fails",
-     "Pour hot water, then baking soda and vinegar, wait 15 minutes, flush again, and try a plunger. If it comes back within a week, book a plumber."),
-    (["termite", "wood dust", "hollow"], "Pest control (termite)", "Within 2 weeks", "Yes",
-     "Mud lines on walls or powder near furniture mean active termites. Book an inspection and treatment."),
-    (["cockroach", "ants", "pest", "rat", "mouse", "bed bug", "mosquito"], "Pest control", "When convenient", "Depends on scale",
-     "One or two sightings: gel bait is enough. Seeing them in daylight, bed bugs or rats means book pest control."),
-    (["seepage", "damp", "mould", "mold", "patch on", "leaking roof", "ceiling"], "Painting & waterproofing", "Before the rains", "Yes",
-     "Find the source first: a bathroom above, a pipe in the wall, or the roof. Waterproofing works best in dry weather."),
+    (["fridge", "refrigerator", "freezer"], "Appliance repair (refrigerator)", "Soon", "Maybe",
+     "Check the plug, thermostat and that the back has space. Still warm after 6 hours: book a repair."),
+    (["washing machine", "drum"], "Appliance repair (washing machine)", "When convenient", "Only if DIY fails",
+     "Run an empty hot tub-clean cycle and clean the door seal and filter. Leaks, no draining or grinding noises need a repair."),
     (["geyser", "hot water", "heater"], "Appliance repair (geyser)", "Soon", "Maybe",
      "Check the switch, MCB and thermostat knob. Rusty water, rumbling or a tripping switch need a technician. Never keep using a geyser that gives a shock."),
     (["chimney", "suction"], "Appliance repair (chimney)", "When convenient", "Only if DIY fails",
      "Wash the baffle filters in hot soapy water. If suction is still weak, book a chimney deep clean."),
     (["purifier", " ro ", "water taste", "tds"], "Water purifier service", "This week", "Yes",
      "A change in taste, slow flow or a filter light means filters or membrane are due. That needs a technician."),
-    (["washing machine", "drum"], "Appliance repair (washing machine)", "When convenient", "Only if DIY fails",
-     "Run an empty hot tub-clean cycle and clean the door seal and filter. Leaks, no draining or grinding noises need a repair."),
-    (["fridge", "refrigerator", "freezer"], "Appliance repair (refrigerator)", "Soon", "Maybe",
-     "Check the plug, thermostat and that the back has space. Still warm after 6 hours: book a repair."),
-    (["parents", "mother", "father", "mom", "dad", "another city", "elderly"], "Remote home help", "Plan ahead", "Depends",
+    (["wobbl", "loose fan", "fan falling"], "Electrician", "Within a few days", "Yes",
+     "A wobbling ceiling fan can loosen at the down-rod or hook. Stop using it, keep people from sitting under it, and get an electrician to check the mounting."),
+    (["ceiling fan", "fan ", "fan.", "switch", "light", "socket", "inverter"], "Electrician", "When convenient", "Usually",
+     "A noisy fan, loose switch or dead socket is a short electrician visit. Group small jobs into one visit."),
+    (["wax", "facial", "haircut", "hair", "salon", "manicure", "pedicure", "massage"], "Salon at home", "Your choice", "Your choice",
+     "This one is your own rhythm. Book around your plans, not a reminder."),
+    (["termite", "wood dust", "hollow"], "Pest control (termite)", "Within 2 weeks", "Yes",
+     "Mud lines on walls or powder near furniture mean active termites. Book an inspection and treatment."),
+    (["not cooling", " ac ", "a.c", "cooling", "air conditioner"], "AC & appliance repair", "This week", "Only if DIY fails",
+     "Rinse the indoor filters, set Cool at 24 degrees, and check nothing blocks the outdoor unit. If it is still weak after an hour, or water drips indoors, book an AC service or repair."),
+    (["leak", "drip", "tap", "faucet", "pipe"], "Plumber", "This week", "Depends",
+     "A dripping tap usually needs a new washer or cartridge. Water under the sink, on a wall or from a pipe joint needs a plumber. Close the isolation valve meanwhile."),
+    (["clog", "block", "drain", "choke", "slow", "overflow"], "Plumber", "When convenient", "Only if DIY fails",
+     "Pour hot water, then baking soda and vinegar, wait 15 minutes, flush again, and try a plunger. If it comes back within a week, book a plumber."),
+    (["cockroach", "ants", "pest", "rat", "mouse", "bed bug", "mosquito"], "Pest control", "When convenient", "Depends on scale",
+     "One or two sightings: gel bait is enough. Seeing them in daylight, bed bugs or rats means book pest control."),
+    (["seepage", "damp", "mould", "mold", "patch on", "leaking roof", "ceiling leak", "water on ceiling", "ceiling is wet", "stain on ceiling"], "Painting & waterproofing", "Before the rains", "Yes",
+     "Find the source first: a bathroom above, a pipe in the wall, or the roof. Waterproofing works best in dry weather."),
+    (["parents", "another city", "live alone", "lives alone"], "Remote home help", "Plan ahead", "Depends",
      "For a parent's home in another city, make a short list of what they need (safety check, AC, purifier, cleaning), book jobs for the same day so one family member can be present, and prefer a provider who shares a visit summary."),
     (["move", "moving", "shifting", "new flat", "handover", "deposit", "tenant"], "Cleaning", "Plan ahead", "Usually",
      "Before moving in: deep clean, pest control and an electrical check, in that order, ideally before furniture arrives. Before handover: deep clean and small repairs (taps, switches, wall touch-ups)."),
     (["guests", "festival", "diwali", "wedding", "party", "dusty", "deep clean", "clean"], "Cleaning", "Plan ahead", "Optional",
      "For an event, a kitchen and bathroom deep clean covers most of what guests notice. Book 1 to 2 weeks ahead in festival season."),
-    (["fan", "switch", "light", "socket", "inverter"], "Electrician", "When convenient", "Usually",
-     "A noisy fan, loose switch or dead socket is a short electrician visit. Group small jobs into one visit."),
     (["door", "hinge", "drawer", "cupboard", "furniture", "curtain", "drill"], "Carpenter", "When convenient", "Usually",
      "A loose hinge often just needs a tighter or longer screw. Drilling, mounting or sagging doors are a carpenter visit."),
     (["paint", "repaint", "cracks"], "Painting", "Plan ahead", "Yes",
      "Interiors are usually repainted every 4 to 6 years. Damp patches need waterproofing before paint."),
-    (["wax", "facial", "haircut", "hair", "salon", "manicure", "pedicure", "massage"], "Salon at home", "Your choice", "Your choice",
-     "This one is your own rhythm. Book around your plans, not a reminder."),
 ]
 
 
@@ -315,13 +317,24 @@ def get_seasonal_calendar(p: Profile, today: date) -> dict:
 
 
 def triage_issue(text: str) -> dict:
+    """Primary issue plus any other issues in the same message (safety ones are listed first by rule order)."""
     t = f" {text.lower()} "
+    if "gas" in t and any(w in t for w in ("smell", "leak", "hiss", "odour", "odor")):
+        t = " gas smell " + t  # safety first: any gas + smell/leak wording is an emergency
+    hits, seen = [], set()
     for keys, cat, urg, pro, advice in TRIAGE:
-        if any(k in t for k in keys):
-            return {"category": cat, "urgency": urg, "needs_pro": pro, "advice": advice}
-    return {"category": "Unclear", "urgency": "Unknown", "needs_pro": "Unknown",
-            "advice": "Tell me more: which room or appliance, what you see or hear, and since when."}
-
+        if any(k in t for k in keys) and (cat, advice) not in seen:
+            seen.add((cat, advice))
+            hits.append({"category": cat, "urgency": urg, "needs_pro": pro, "advice": advice})
+    if not hits:
+        return {"category": "Unclear", "urgency": "Unknown", "needs_pro": "Unknown",
+                "advice": "Tell me more: which room or appliance, what you see or hear, and since when.", "other_issues": []}
+    others, cats = [], {hits[0]["category"]}
+    for h in hits[1:]:
+        if h["category"] not in cats:
+            cats.add(h["category"])
+            others.append(h)
+    return {**hits[0], "other_issues": others[:2]}
 
 def find_service_category(service_id: str | None = None, category: str | None = None) -> dict:
     cat = SVC[service_id].cat if service_id in SVC else (category or "Handyman")
@@ -392,6 +405,27 @@ def build_plan(p: Profile, log: Log, today: date, mode: str = "rules") -> dict:
         st = timed(log, mode, "check_due_status", lambda sid=s.id: check_due_status(sid, p, today), service_id=s.id)
         items.append({"id": s.id, **st})
 
+    # Life events: a new home or a tenant change makes unknown history a reason to act, not to wait.
+    if p.event in ("move_in", "tenant"):
+        for it in items:
+            if it["bucket"] == "check" and it["id"] in ("deep", "pest", "elec", "ro", "ac", "bath", "chimney"):
+                it["bucket"] = "soon"
+                it["conf"] = "medium"
+                it["reason"] = ("New home or new tenant: history unknown, so this is worth doing once at the start, "
+                                "ideally before furniture arrives.")
+                log.add("adjust", rule="life_event_unknown_history", service=it["id"])
+
+    # Seasonal guardrail: an AC that is "overdue" by the calendar in the off-season waits for the pre-summer window.
+    for it in items:
+        if it["id"] == "ac" and it["bucket"] in ("now", "soon") and today.month not in ZONE[p.zone]["summer"]:
+            wm = months_until(season_months("ac", p), today)
+            if wm and wm > 1:
+                prep = MONTH[ZONE[p.zone]["ac_prep"][0] - 1]
+                it["bucket"] = "later90" if wm <= 3 else "notyet"
+                it["reason"] = (f"By the calendar it is due, but you are not running the AC much now. "
+                                f"Best done in {prep}, before summer, so it is ready when you need it.")
+                log.add("guardrail", rule="seasonal_ac_offseason", service="ac")
+
     # Guardrail 1: a recent booking is never re-recommended inside its interval.
     for it in items:
         if it["source"] == "your last booking" and it["bucket"] in ("now", "soon", "later90") \
@@ -426,9 +460,12 @@ def rule_answer(q: str, p: Profile, log: Log, today: date) -> str:
     """Fallback answer when no AI key is configured. Same tools, fixed routing."""
     ql = q.lower()
     if any(w in ql for w in ("time to", "due", "when should", "how often", "service my")):
+        alias = {"ac": [" ac", "air condition"], "ro": ["purifier", " ro "], "chimney": ["chimney"], "geyser": ["geyser"],
+                 "wm": ["washing machine"], "deep": ["deep clean", "home clean"], "bath": ["bathroom", "kitchen clean"],
+                 "sofa": ["sofa", "carpet"], "pest": ["pest", "cockroach"], "termite": ["termite"], "tank": ["tank"],
+                 "damp": ["waterproof", "seepage"], "elec": ["electrical", "wiring"], "salon": ["wax", "facial", "haircut"]}
         for s in SERVICES:
-            first = s.name.lower().split()[0]
-            if first in ql or (s.id == "ro" and ("purifier" in ql or " ro" in f" {ql}")) or (s.id == "ac" and " ac" in f" {ql}"):
+            if any(k in f" {ql} " for k in alias.get(s.id, [])):
                 st = timed(log, "rules", "check_due_status", lambda: check_due_status(s.id, p, today), service_id=s.id)
                 nxt = ("Nothing to do now. Add a reminder for later if you like." if st["bucket"] == "notyet"
                        else f'If the signs match, look under "{s.cat}" or use a provider you trust.')
@@ -449,6 +486,24 @@ def rule_answer(q: str, p: Profile, log: Log, today: date) -> str:
     f = timed(log, "rules", "find_service_category", lambda: find_service_category(category=tr["category"]),
               category=tr["category"])
     diy_first = any(w in tr["needs_pro"] for w in ("Only if", "Optional", "Your choice", "Depends", "Maybe"))
+    also = "".join(f"\n\n**Also: {o['category']}** ({o['urgency']}). {o['advice']}" for o in tr.get("other_issues", []))
     return (f"Looks like **{tr['category']}**. Urgency: {tr['urgency']}. Need a professional: {tr['needs_pro']}.\n\n"
-            f"{tr['advice']}\n\n**Next step:** " + ("Try the DIY step first. " if diy_first else "")
+            f"{tr['advice']}{also}\n\n**Next step:** " + ("Try the DIY step first. " if diy_first else "")
             + f'If you need a pro, look under "{f["where_to_look"]}" on Urban Company or use a provider you trust.')
+
+
+def plan_text(p: Profile, plan: dict) -> str:
+    """Plain-text plan to share, e.g. with a parent or sibling."""
+    head = "Home plan for " + ("my parents' home" if p.whose == "parents" else "our home") + f" in {p.city} ({p.size})"
+    lines = [head, ""]
+    for key, label in BUCKETS:
+        if plan["groups"][key]:
+            lines.append(label.upper())
+            for it in plan["groups"][key]:
+                s = SVC[it["id"]]
+                lines.append(f"- {s.name}: {it['reason']} DIY first: {s.diy}")
+            lines.append("")
+    if plan.get("event"):
+        lines.append("FOR " + plan["event"]["event"].upper() + ": " + "; ".join(plan["event"]["checklist"]))
+    lines.append("(Made with Home Care Planner. It does not book anything; choose your own provider.)")
+    return "\n".join(lines)
