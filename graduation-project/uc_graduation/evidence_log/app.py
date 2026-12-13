@@ -39,7 +39,7 @@ def _parse(raw):
 def llm_classify(text):
     """Live classification. Provider from secrets: MODEL_PROVIDER = "groq" (default if GROQ_API_KEY set) or "anthropic"."""
     provider = (secret("MODEL_PROVIDER") or ("groq" if secret("GROQ_API_KEY") else "anthropic")).lower()
-    temp = float(secret("MODEL_TEMPERATURE", 0.2)); max_tok = int(secret("MAX_TOKENS", 2000))
+    temp = float(secret("MODEL_TEMPERATURE", 0.2)); max_tok = min(int(secret("MAX_TOKENS", 2000)), 4000)
     timeout = float(secret("MODEL_TIMEOUT_SECONDS", 60))
     prompt = CODEBOOK_PROMPT + text
     try:
@@ -48,13 +48,20 @@ def llm_classify(text):
             if not key:
                 return None, "No GROQ_API_KEY in secrets, so only the lexicon classifier ran.", None
             import requests
-            model = secret("MODEL_NAME", "llama-3.3-70b-versatile")
-            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=timeout,
-                              headers={"Authorization": f"Bearer {key}"},
-                              json={"model": model, "temperature": temp, "max_tokens": max_tok,
-                                    "response_format": {"type": "json_object"},
-                                    "messages": [{"role": "user", "content": prompt}]})
-            r.raise_for_status()
+            model = str(secret("MODEL_NAME", "llama-3.3-70b-versatile")).strip()
+            hdr = {"Authorization": f"Bearer {str(key).strip()}", "Content-Type": "application/json",
+                   "User-Agent": "uc-discovery-engine/1.0"}
+            body = {"model": model, "temperature": temp, "max_tokens": max_tok,
+                    "response_format": {"type": "json_object"},
+                    "messages": [{"role": "system", "content": "You return only valid JSON."},
+                                 {"role": "user", "content": prompt}]}
+            url = "https://api.groq.com/openai/v1/chat/completions"
+            r = requests.post(url, timeout=timeout, headers=hdr, json=body)
+            if r.status_code == 400:  # some models/accounts reject JSON mode: retry without it
+                body.pop("response_format", None)
+                r = requests.post(url, timeout=timeout, headers=hdr, json=body)
+            if r.status_code != 200:
+                return None, f"Groq returned HTTP {r.status_code}: {r.text[:400]}", None
             return _parse(r.json()["choices"][0]["message"]["content"]), None, f"Groq · {model}"
         key = secret("ANTHROPIC_API_KEY")
         if not key:
@@ -65,7 +72,7 @@ def llm_classify(text):
             model=model, max_tokens=max_tok, temperature=temp, messages=[{"role": "user", "content": prompt}])
         return _parse(msg.content[0].text), None, f"Anthropic · {model}"
     except Exception as e:
-        return None, f"LLM call failed ({type(e).__name__}); showing lexicon result only.", None
+        return None, f"LLM call failed ({type(e).__name__}: {str(e)[:300]}); showing lexicon result only.", None
 
 def cat_group(c):
     if any(x in c for x in ["AC", "repair", "Repair", "Plumb", "Handy", "Appliance", "improvement"]): return "Repairs / AC / appliance"
